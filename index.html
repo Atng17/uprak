@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TKJ  | Company Profile</title>
+  <title>TKJ | Company Profile</title>
   <style>
     * {
       margin: 0;
@@ -177,7 +177,7 @@
     }
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 20px;
     }
     .card {
@@ -185,6 +185,10 @@
       border: 1px solid #263e75;
       border-radius: 16px;
       padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.3s;
     }
     .card:hover {
       transform: translateY(-6px);
@@ -203,14 +207,22 @@
       font-size: 14px;
       line-height: 1.7;
     }
-    .card button {
+    .card-actions {
       margin-top: 15px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card button {
       background: transparent;
       border: 1px solid #38bdf8;
       color: #38bdf8;
       padding: 9px 16px;
       border-radius: 20px;
       cursor: pointer;
+    }
+    .card button:hover {
+      background: #38bdf822;
     }
     .stats {
       display: grid;
@@ -266,7 +278,7 @@
       color: white;
       width: 180px;
     }
-    /* MODAL LOGIN */
+    /* MODAL LOGIN & DETAIL MATERI */
     .modal {
       display: none;
       position: fixed;
@@ -290,6 +302,36 @@
       text-align: center;
       box-shadow: 0 0 30px #0ea5e955;
     }
+    .materi-box {
+      background: #0f172a;
+      border: 1px solid #38bdf8;
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      max-width: 550px;
+      text-align: left;
+      box-shadow: 0 0 30px #0ea5e955;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .materi-box h2 {
+      color: #67e8f9;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .materi-box .materi-body {
+      color: #e2e8f0;
+      line-height: 1.8;
+      font-size: 14px;
+      white-space: pre-line;
+      background: #020617;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #1e3a8a;
+      margin: 15px 0;
+    }
     .login-box h2 {
       margin-bottom: 5px;
       color: #67e8f9;
@@ -308,8 +350,9 @@
       background: #020617;
       color: white;
       outline: none;
+      font-family: inherit;
     }
-    .login-box input:focus {
+    .login-box input:focus, .dash input:focus, .dash textarea:focus {
       border-color: #38bdf8;
     }
     .role-btns {
@@ -440,7 +483,7 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><b id="statMateri">8</b><span>Total Materi</span></div>
+        <div class="stat"><b id="statMateri">12</b><span>Total Materi</span></div>
         <div class="stat"><b id="statGuru">4</b><span>Total Guru</span></div>
         <div class="stat"><b>120+</b><span>Siswa TKJ</span></div>
         <div class="stat"><b>15+</b><span>Tutorial</span></div>
@@ -448,9 +491,10 @@
 
       <h3>➕ Tambah Materi Baru</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
-        <input id="newJudul" placeholder="Judul Materi, contoh: Dasar Jaringan">
-        <input id="newIcon" placeholder="Icon emoji, contoh: 🌐">
-        <input id="newDesc" placeholder="Deskripsi singkat materi" style="grid-column:span 2">
+        <input id="newJudul" placeholder="Judul Materi, contoh: Fiber Optik">
+        <input id="newIcon" placeholder="Icon emoji, contoh: 💡">
+        <input id="newDesc" placeholder="Deskripsi singkat (tampil di kartu)" style="grid-column:span 2">
+        <textarea id="newKonten" rows="4" placeholder="Isi materi lengkap / ringkasan belajar..." style="grid-column:span 2"></textarea>
       </div>
       <button class="btn btn-small" onclick="tambahMateri()">Simpan Materi</button>
 
@@ -497,9 +541,9 @@
   <div id="mainSite">
     <div class="hero" id="beranda">
       <div class="hero-content">
-        <small>WELCOME TO TKJ </small>
+        <small>WELCOME TO TKJ</small>
         <h1>Belajar TKJ<br>Menjelajah Teknologi</h1>
-        <p>TKJ  adalah media pembelajaran Teknik Komputer dan Jaringan. Belajar dengan cara mudah, modern, dan menyenangkan. Mari jelajahi dunia teknologi tanpa batas!</p>
+        <p>TKJ adalah media pembelajaran Teknik Komputer dan Jaringan. Belajar dengan cara mudah, modern, dan menyenangkan. Mari jelajahi dunia teknologi tanpa batas!</p>
         <a href="#materi" class="btn">🚀 Mulai Belajar</a>
         <button class="btn btn-ghost" onclick="openLogin()">Login Guru / Admin</button>
       </div>
@@ -518,7 +562,7 @@
 
     <section id="materi">
       <h2 class="section-title">🌌 Materi Pembelajaran</h2>
-      <p class="subtitle">Klik Pelajari untuk melihat materi • Login untuk mengelola materi</p>
+      <p class="subtitle">Klik Pelajari untuk membaca isi materi • Login untuk mengelola materi</p>
       <div class="cards" id="materiList"></div>
     </section>
 
@@ -543,7 +587,7 @@
     <section id="kontak">
       <h2 class="section-title">📩 Hubungi Kami</h2>
       <div class="contact">
-        <b> Media Pembelajaran TKJ</b><br>
+        <b>Media Pembelajaran TKJ</b><br>
         Belajar Teknologi, Membangun Masa Depan.<br>
       </div>
     </section>
@@ -557,7 +601,7 @@
   <!-- MODAL LOGIN -->
   <div class="modal" id="loginModal">
     <div class="login-box">
-      <h2>🔐 Login TKJ </h2>
+      <h2>🔐 Login TKJ</h2>
       <p>Silahkan login sesuai peran kamu</p>
       <div class="role-btns">
         <button id="roleAdmin" class="active" onclick="setRole('admin')">👑 Admin</button>
@@ -576,34 +620,125 @@
     </div>
   </div>
 
+  <!-- MODAL DETAIL MATERI -->
+  <div class="modal" id="materiModal">
+    <div class="materi-box">
+      <h2 id="modalMateriTitle">💻 Judul Materi</h2>
+      <p id="modalMateriDesc" style="color:#94a3b8;font-size:13px"></p>
+      <div class="materi-body" id="modalMateriKonten"></div>
+      <div style="text-align:right">
+        <button class="btn btn-small" onclick="closeMateriModal()">Selesai Membaca ✓</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     let role = 'admin';
     let currentUser = null;
-    let materiData = [
-      {icon:'💻', judul:'Dasar Komputer', desc:'Mengenal hardware, software, brainware, dan cara kerja komputer.'},
-      {icon:'🌐', judul:'Jaringan Komputer', desc:'Mempelajari LAN, MAN, WAN, topologi, dan model OSI.'},
-      {icon:'📡', judul:'Perangkat Jaringan', desc:'Mengenal router, switch, hub, access point, dan kabel UTP.'},
-      {icon:'🖧', judul:'MikroTik', desc:'Belajar konfigurasi IP Address, DHCP, NAT, Firewall, dan Simple Queue.'},
-      {icon:'🐧', judul:'Linux', desc:'Mengenal sistem operasi Linux, terminal, perintah dasar, dan server.'},
-      {icon:'🔐', judul:'Keamanan Jaringan', desc:'Belajar firewall, keamanan WiFi, dan perlindungan jaringan.'},
-      {icon:'🔌', judul:'Kabel LAN', desc:'Mengenal kabel UTP, susunan warna T568A dan T568B, serta konektor RJ45.'},
-      {icon:'🖥️', judul:'Server', desc:'Mempelajari fungsi server, web server, DHCP server, dan DNS.'},
+
+    const defaultMateri = [
+      {
+        icon: '💻',
+        judul: 'Dasar Komputer',
+        desc: 'Mengenal hardware, software, brainware, dan cara kerja komputer.',
+        konten: 'Komputer bekerja melalui siklus Input -> Process -> Output -> Storage.\n\n1. Hardware (Perangkat Keras): Komponen fisik seperti Processor (CPU), RAM, Motherboard, SSD/HDD, dan Power Supply.\n2. Software (Perangkat Lunak): Sistem Operasi (Windows, Linux) dan Aplikasi.\n3. Brainware: Pengguna atau operator yang mengoperasikan komputer.'
+      },
+      {
+        icon: '🌐',
+        judul: 'Jaringan Komputer',
+        desc: 'Mempelajari LAN, MAN, WAN, topologi, dan model OSI.',
+        konten: 'Jaringan komputer menghubungkan dua atau lebih perangkat untuk bertukar data.\n\n• Jenis Jaringan: PAN, LAN (Local), MAN (Kota), WAN (Antar Negara/Internet).\n• Topologi: Star (paling umum memakai switch), Bus, Ring, Mesh.\n• 7 Layer OSI: Physical, Data Link, Network, Transport, Session, Presentation, Application.'
+      },
+      {
+        icon: '📡',
+        judul: 'Perangkat Jaringan',
+        desc: 'Mengenal router, switch, hub, access point, dan kabel UTP.',
+        konten: 'Setiap perangkat jaringan memiliki peran spesifik:\n\n• Router: Menghubungkan jaringan yang berbeda (misal LAN ke Internet) dan menentukan rute paket data.\n• Switch: Menghubungkan banyak perangkat dalam satu LAN menggunakan MAC Address.\n• Access Point (AP): Memancarkan sinyal WiFi agar perangkat nirkabel bisa terhubung ke jaringan kabel.'
+      },
+      {
+        icon: '🖧',
+        judul: 'MikroTik',
+        desc: 'Belajar konfigurasi IP Address, DHCP, NAT, Firewall, dan Simple Queue.',
+        konten: 'MikroTik RouterOS banyak digunakan di sekolah dan ISP Indonesia.\n\nLangkah Dasar Konfigurasi Internet:\n1. Set IP Address pada interface WAN & LAN.\n2. Tambahkan IP Route (Gateway) ke arah modem/ISP.\n3. Set IP DNS (misal 8.8.8.8).\n4. Aktifkan IP Firewall NAT (Action: masquerade) agar klien bisa internetan.\n5. Buat DHCP Server & Simple Queue untuk manajemen bandwidth.'
+      },
+      {
+        icon: '🐧',
+        judul: 'Linux',
+        desc: 'Mengenal sistem operasi Linux, terminal, perintah dasar, dan server.',
+        konten: 'Linux (Debian, Ubuntu, CentOS) adalah standar utama untuk sistem operasi server.\n\nPerintah Dasar Terminal (CLI):\n• ls : Melihat isi direktori\n• cd : Berpindah direktori\n• nano / vim : Mengedit file konfigurasi\n• apt update && apt upgrade : Memperbarui paket di Debian/Ubuntu\n• ip a : Mengecek konfigurasi IP Address'
+      },
+      {
+        icon: '🔐',
+        judul: 'Keamanan Jaringan',
+        desc: 'Belajar firewall, keamanan WiFi, dan perlindungan jaringan.',
+        konten: 'Keamanan jaringan bertujuan menjaga kerahasiaan, integritas, dan ketersediaan data (CIA Triad).\n\n• Firewall: Menyaring lalu lintas masuk dan keluar berdasarkan port/IP.\n• Enkripsi WiFi: Gunakan minimal WPA2-PSK atau WPA3, hindari WEP.\n• Pencegahan Serangan: Lindungi jaringan dari DDoS, Phishing, ARP Spoofing, dan Brute Force.'
+      },
+      {
+        icon: '🔌',
+        judul: 'Kabel LAN',
+        desc: 'Mengenal kabel UTP, susunan warna T568A dan T568B, serta konektor RJ45.',
+        konten: 'Kabel UTP (Unshielded Twisted Pair) menggunakan 8 pin dengan standar warna internasional:\n\n• Susunan T568B (Standar Umum):\n  1. Putih-Oranye\n  2. Oranye\n  3. Putih-Hijau\n  4. Biru\n  5. Putih-Biru\n  6. Hijau\n  7. Putih-Cokelat\n  8. Cokelat\n\n• Straight-Through: Ujung A & B sama (menghubungkan perangkat berbeda, misal PC ke Switch).\n• Cross-Over: T568A ke T568B (perangkat sejenis).'
+      },
+      {
+        icon: '🖥️',
+        judul: 'Server',
+        desc: 'Mempelajari fungsi server, web server, DHCP server, dan DNS.',
+        konten: 'Server menyediakan layanan bagi komputer klien dalam jaringan:\n\n• Web Server (Apache, Nginx): Menyajikan halaman website.\n• DNS Server (Bind9): Menerjemahkan nama domain (google.com) menjadi IP Address.\n• DHCP Server: Membagikan IP Address secara otomatis ke klien.\n• File Server (Samba, FTP): Tempat penyimpanan dan berbagi file terpusat.'
+      },
+      {
+        icon: '💡',
+        judul: 'Fiber Optik',
+        desc: 'Memahami teknologi kabel serat optik, FTTH, splicing, dan redaman (dBm).',
+        konten: 'Fiber Optik mengirimkan data menggunakan pulsa cahaya sehingga sangat cepat dan tahan interferensi elektromagnetik.\n\n• Jenis Kabel: Single-Mode (jarak jauh, cahaya laser) & Multi-Mode (jarak pendek, LED).\n• Perangkat Utama: OLT (di pusat ISP), ODP (tiang distribusi), ONT/Modem (di rumah pelanggan).\n• Alat Praktik: Fusion Splicer (penyambung inti serat), Cleaver, Stripper, dan OPM (Optical Power Meter).'
+      },
+      {
+        icon: '🧮',
+        judul: 'Subnetting IPv4',
+        desc: 'Cara menghitung Network ID, Broadcast, Host valid, dan prefix CIDR.',
+        konten: 'Subnetting memecah jaringan besar menjadi sub-jaringan yang lebih efisien.\n\nContoh Prefix /24 (255.255.255.0):\n• Total IP: 256 alamat\n• Host Valid: 254 perangkat (dikurangi Network ID dan Broadcast)\n\nRumus Cepat:\n• Jumlah Host = 2^(32 - Prefix) - 2\n• Contoh /26 -> 2^(32-26) - 2 = 2^6 - 2 = 62 Host valid per subnet.'
+      },
+      {
+        icon: '☁️',
+        judul: 'Cloud Computing',
+        desc: 'Mengenal konsep komputasi awan, IaaS, PaaS, SaaS, dan layanan cloud.',
+        konten: 'Cloud Computing memungkinkan penyewaan sumber daya komputasi (server, storage, database) melalui internet.\n\n• IaaS (Infrastructure as a Service): Sewa server virtual/VPS (contoh: AWS EC2, Google Compute Engine).\n• PaaS (Platform as a Service): Platform siap deploy aplikasi (contoh: Heroku, Vercel).\n• SaaS (Software as a Service): Aplikasi siap pakai (contoh: Google Workspace, Microsoft 365).'
+      },
+      {
+        icon: '📦',
+        judul: 'Virtualisasi & Container',
+        desc: 'Praktik menjalankan banyak OS dalam satu mesin menggunakan VirtualBox, Proxmox, & Docker.',
+        konten: 'Virtualisasi memaksimalkan penggunaan hardware server fisik.\n\n• Hypervisor Tipe 1 (Bare-Metal): Diinstal langsung di hardware tanpa OS perantara (contoh: Proxmox VE, VMware ESXi).\n• Hypervisor Tipe 2 (Hosted): Berjalan di atas OS utama (contoh: VirtualBox, VMware Workstation).\n• Container (Docker): Menjalankan aplikasi beserta dependensinya secara ringan tanpa perlu menginstal full OS.'
+      }
     ];
-    let guruData = [
-      {nama:'Pak Andi Pratama', mapel:'Jaringan Komputer'},
-      {nama:'Bu Sari Dewi', mapel:'Dasar Komputer'},
-      {nama:'Pak Budi Santoso', mapel:'MikroTik & Server'},
-      {nama:'Bu Rina Lestari', mapel:'Keamanan Jaringan'},
+
+    const defaultGuru = [
+      {nama:'Pa Nunu', mapel:'KK 17'},
+      {nama:'Pa Yasir', mapel:'KK 16'},
+      {nama:'Pa Joel', mapel:'KK 18'},
+      {nama:'Pa Sony', mapel:'KK 06'},
     ];
+
+    // Load dari localStorage agar materi tambahan tersimpan permanen di browser
+    let materiData = JSON.parse(localStorage.getItem('tkj_materi')) || defaultMateri;
+    let guruData = JSON.parse(localStorage.getItem('tkj_guru')) || defaultGuru;
+
+    function saveStorage() {
+      localStorage.setItem('tkj_materi', JSON.stringify(materiData));
+      localStorage.setItem('tkj_guru', JSON.stringify(guruData));
+    }
 
     function renderMateri() {
       document.getElementById('materiList').innerHTML = materiData.map((m, i) => `
         <div class="card">
-          <div class="icon">${m.icon}</div>
-          <h3>${m.judul}</h3>
-          <p>${m.desc}</p>
-          <button onclick="alert('Selamat belajar ${m.judul} di TKJ SPACE!')">Pelajari →</button>
-          ${currentUser ? `<button onclick="hapusMateri(${i})" style="border-color:#ef4444;color:#f87171">Hapus</button>` : ''}
+          <div>
+            <div class="icon">${m.icon}</div>
+            <h3>${m.judul}</h3>
+            <p>${m.desc}</p>
+          </div>
+          <div class="card-actions">
+            <button onclick="bukaMateri(${i})">Pelajari →</button>
+            ${currentUser ? `<button onclick="hapusMateri(${i})" style="border-color:#ef4444;color:#f87171">Hapus</button>` : ''}
+          </div>
         </div>`).join('');
       document.getElementById('statMateri').innerText = materiData.length;
       document.getElementById('tabelMateri').innerHTML = materiData.map((m, i) => `
@@ -617,10 +752,14 @@
     function renderGuru() {
       document.getElementById('guruList').innerHTML = guruData.map((g, i) => `
         <div class="card">
-          <div class="icon">👨‍🏫</div>
-          <h3>${g.nama}</h3>
-          <p>Pengajar: ${g.mapel}</p>
-          <button onclick="alert('Hubungi ${g.nama} - ${g.mapel}')">Hubungi →</button>
+          <div>
+            <div class="icon">👨‍🏫</div>
+            <h3>${g.nama}</h3>
+            <p>Pengajar: ${g.mapel}</p>
+          </div>
+          <div class="card-actions">
+            <button onclick="alert('Hubungi ${g.nama} - ${g.mapel}')">Hubungi →</button>
+          </div>
         </div>`).join('');
       document.getElementById('statGuru').innerText = guruData.length;
       document.getElementById('tabelGuru').innerHTML = guruData.map((g, i) => `
@@ -631,31 +770,53 @@
         </tr>`).join('');
     }
 
+    function bukaMateri(i) {
+      const m = materiData[i];
+      document.getElementById('modalMateriTitle').innerText = `${m.icon} ${m.judul}`;
+      document.getElementById('modalMateriDesc').innerText = m.desc;
+      document.getElementById('modalMateriKonten').innerText = m.konten || 'Materi pembelajaran lengkap untuk topik ' + m.judul + '.';
+      document.getElementById('materiModal').classList.add('show');
+    }
+
+    function closeMateriModal() {
+      document.getElementById('materiModal').classList.remove('show');
+    }
+
     function tambahMateri() {
-      let j = document.getElementById('newJudul').value, 
-          d = document.getElementById('newDesc').value, 
-          ic = document.getElementById('newIcon').value || '📚';
+      let j = document.getElementById('newJudul').value.trim(), 
+          d = document.getElementById('newDesc').value.trim(), 
+          ic = document.getElementById('newIcon').value.trim() || '📚',
+          k = document.getElementById('newKonten').value.trim();
       if (!j || !d) return alert('Isi judul dan deskripsi dulu!');
-      materiData.push({ icon: ic, judul: j, desc: d }); 
+      materiData.push({ 
+        icon: ic, 
+        judul: j, 
+        desc: d, 
+        konten: k || `Ringkasan materi pembelajaran ${j}.\n\n${d}` 
+      }); 
+      saveStorage();
       renderMateri();
       document.getElementById('newJudul').value = ''; 
       document.getElementById('newDesc').value = ''; 
       document.getElementById('newIcon').value = '';
+      document.getElementById('newKonten').value = '';
       alert('Materi berhasil ditambah!');
     }
 
     function hapusMateri(i) {
       if (confirm('Hapus materi ini?')) { 
         materiData.splice(i, 1); 
+        saveStorage();
         renderMateri(); 
       }
     }
 
     function tambahGuru() {
-      let n = document.getElementById('newGuruNama').value, 
-          m = document.getElementById('newGuruMapel').value;
+      let n = document.getElementById('newGuruNama').value.trim(), 
+          m = document.getElementById('newGuruMapel').value.trim();
       if (!n || !m) return alert('Isi nama dan mapel dulu!');
       guruData.push({ nama: n, mapel: m }); 
+      saveStorage();
       renderGuru();
       document.getElementById('newGuruNama').value = ''; 
       document.getElementById('newGuruMapel').value = '';
@@ -665,6 +826,7 @@
     function hapusGuru(i) {
       if (confirm('Hapus guru ini?')) { 
         guruData.splice(i, 1); 
+        saveStorage();
         renderGuru(); 
       }
     }
@@ -672,7 +834,7 @@
     function cariMateri() {
       let input = document.getElementById('search').value.toLowerCase();
       document.querySelectorAll('#materiList .card').forEach(c => {
-        c.style.display = c.innerText.toLowerCase().includes(input) ? 'block' : 'none';
+        c.style.display = c.innerText.toLowerCase().includes(input) ? 'flex' : 'none';
       });
     }
 
@@ -698,6 +860,7 @@
         document.getElementById('loginError').style.display = 'block'; 
         return; 
       }
+      document.getElementById('loginError').style.display = 'none';
       currentUser = role; 
       closeLogin();
       document.getElementById('dashboard').classList.add('show');
